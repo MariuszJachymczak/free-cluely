@@ -30,6 +30,11 @@ export class ProcessingHelper {
     } else {
       const apiKey = process.env.GEMINI_API_KEY
       if (!apiKey) {
+        if (isDev || isDevTest) {
+          console.warn("[ProcessingHelper] GEMINI_API_KEY not found. Falling back to Ollama for local development.")
+          this.llmHelper = new LLMHelper(undefined, true, ollamaModel, ollamaUrl)
+          return
+        }
         throw new Error("GEMINI_API_KEY not found in environment variables. Set GEMINI_API_KEY or enable Ollama with USE_OLLAMA=true")
       }
       console.log("[ProcessingHelper] Initializing with Gemini")

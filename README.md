@@ -49,6 +49,8 @@ npm install
    
    - Save the file
 
+   **Note:** In development mode, if no API key is set and `USE_OLLAMA` is not enabled, the app falls back to Ollama so the UI can start. You can switch providers from the in-app model selector once you have credentials.
+
 ### Running the App
 
 #### Method 1: Development Mode (Recommended for first run)
